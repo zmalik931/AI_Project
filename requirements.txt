@@ -1,0 +1,10 @@
+torch==2.0.1+cpu
+torchaudio==2.0.2+cpu
+transformers==4.46.3
+numpy==1.24.4
+scipy==1.10.1
+librosa==0.11.0
+soundfile
+tqdm
+matplotlib
+pandas

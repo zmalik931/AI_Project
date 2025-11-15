@@ -1,0 +1,34 @@
+# Virtual environments
+venv/
+venv38/
+.env/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Large model files
+*.pt
+*.pth
+*.ckpt
+
+BEATs_iter3_plus_AS2M*.pt
+cached_beats_feats*.pt
+
+# Dataset
+selected/
+data/
+
+# Outputs
+outputs/
+plots/
+runs/
+logs/
+
+# Audio files
+*.wav
+*.mp3
+
+# Installer files
+python-3.*.exe
