@@ -1,42 +1,32 @@
 import torch
 import torchaudio
-from model_beats_assist import BEATSClassifier  # <-- make sure this class exists in your project
+from model_inference import BEATsInference
 
-# ----------------------------
-# 1. Load and prepare the audio
-# ----------------------------
-audio_path = "sample.wav"  # 🔹 path to your test audio file
-waveform, sr = torchaudio.load(audio_path)
+device = "cuda" if torch.cuda.is_available() else "cpu"
 
-# Resample to 16kHz if necessary
-if sr != 16000:
-    waveform = torchaudio.transforms.Resample(sr, 16000)(waveform)
+# Load the TRAINED MODEL
+model = BEATsInference(
+    checkpoint_beats="BEATs_iter3_plus_AS2M (1).pt",
+    checkpoint_final="outputs/final_model.pth",
+    device=device
+).to(device)
 
-# Add a batch dimension: [1, channels, samples]
-if waveform.dim() == 1:
-    waveform = waveform.unsqueeze(0)
-
-# ----------------------------
-# 2. Load your trained model
-# ----------------------------
-# Initialize your model architecture
-model = BEATSClassifier()
-
-# Load trained weights
-model.load_state_dict(torch.load("classifier.pt", map_location="cpu"))
 model.eval()
 
-# ----------------------------
-# 3. Run inference
-# ----------------------------
-with torch.no_grad():
-    outputs = model(waveform)   # forward pass
-    probs = torch.nn.functional.softmax(outputs, dim=-1)
-    predicted_label = torch.argmax(probs, dim=-1).item()
+def predict(path):
+    wav, sr = torchaudio.load(path)
+    wav = wav.to(device)
 
-# ----------------------------
-# 4. Display the results
-# ----------------------------
-print(f"Predicted label index: {predicted_label}")
-print("Probabilities:", probs)
+    logits = model(wav, sr)
+    probs = torch.softmax(logits, dim=1)
+    pred = torch.argmax(probs).item()
+    classes = ["REAL", "FAKE"]
 
+    print("\n=== RESULT ===")
+    print("File:", path)
+    print("Prediction:", classes[pred])
+    print(f"REAL={probs[0,0]:.4f}  FAKE={probs[0,1]:.4f}")
+    return pred, probs
+
+# CHANGE THIS TO YOUR TEST FILE
+predict("sample.wav")

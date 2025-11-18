@@ -8,11 +8,11 @@ import numpy as np
 models = ["CNN + MFCC", "LSTM + MelSpec", "BEATs Fine-Tuned"]
 
 # CNN assumed = 0
-accuracy = [0, 85.0, 97.0]
-precision = [0, 83.7, 97.4]
-recall = [0, 84.0, 97.4]
-f1 = [0, 85.0, 97.3]
-val_loss = [0, 0.43, 0.06]
+accuracy = [93.23, 85.0, 97.0]
+precision = [92.35, 83.7, 97.4]
+recall = [93.10, 84.0, 97.4]
+f1 = [92.70, 85.0, 97.3]
+val_loss = [0.15, 0.43, 0.06]
 
 # ================================
 # BAR CHART SETTINGS
